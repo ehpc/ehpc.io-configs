@@ -310,9 +310,16 @@ as described above. Never automatically restore an old database over newer work.
 
 ## Coding agents
 
-Home Manager installs `herdr`, `omp`, and `codex` for `ehpc`, using the same
-agent-package nixpkgs revision as the desktop configuration. The separate
-`nixpkgs-tools` input leaves the server's existing package set unchanged.
+Home Manager installs `herdr-core` (`hc`), `omp`, and `codex` for `ehpc`.
+`omp` and `codex` use the same agent-package nixpkgs revision as the desktop
+configuration. The separate `nixpkgs-tools` input leaves the server's existing
+package set unchanged.
+
+`pkgs/herdr-core.nix` pins the upstream static Linux release at 0.1.22 with a
+fixed SHA-256 hash, replacing the legacy `herdr` CLI. Use `hc --help` for commands
+and `hc --skill` for agent instructions. Update the pinned package and rebuild
+NixOS rather than using `hc update`; the binary is managed by Nix. Existing
+legacy Herdr sessions are not migrated.
 
 `home-manager/programs/omp.nix` restores the desktop's model roles, theme, and
 composer preferences to a writable `~/.omp/agent/config.yml` on activation.
@@ -325,4 +332,4 @@ Playwright CLI skill. The accompanying `playwright-cli` package uses the
 desktop's pinned version and Nix-managed browsers.
 
 Credentials and sessions are not copied; authenticate each agent on the server.
-Herdr is installed as a CLI; no wherdr web service or network endpoint is enabled.
+Herdr Core is installed as a CLI; no web service or network endpoint is configured.

@@ -19,7 +19,7 @@
     binutils
     git
     btop
-    pkgsTools.herdr
+    pkgsTools.herdr-core
     pkgsTools.playwright-cli
   ];
 

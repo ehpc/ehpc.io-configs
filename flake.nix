@@ -35,6 +35,7 @@
         inherit system;
         overlays = [
           (final: prev: {
+            herdr-core = final.callPackage ./pkgs/herdr-core.nix { };
             playwright-cli = final.callPackage ./pkgs/playwright-cli.nix { pkgs = final; };
           })
         ];
