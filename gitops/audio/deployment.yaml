@@ -4,8 +4,8 @@ metadata:
   name: audio
   namespace: default
   annotations:
-    audio.ehpc.io/release-sha: "6ef52d5f062d1e226a0a244ef1aa76df080722a5"
-    audio.ehpc.io/release-digest: sha256:4d38e266160563680193b6c4f69e08ea7ebc24b779fcf89465b2e3c9c99baa9d
+    audio.ehpc.io/release-sha: "243854a12c9db3776a8a8086417429e332d6549d"
+    audio.ehpc.io/release-digest: sha256:0c3a4cb18b46ef39a722ba6813baf61a195c9db5d72ec204e9dfcb3b8e6021a8
 spec:
   replicas: 1
   selector:
@@ -39,7 +39,7 @@ spec:
             type: Directory
       containers:
         - name: audio
-          image: ghcr.io/ehpc/ehpc.io-audio@sha256:4d38e266160563680193b6c4f69e08ea7ebc24b779fcf89465b2e3c9c99baa9d
+          image: ghcr.io/ehpc/ehpc.io-audio@sha256:0c3a4cb18b46ef39a722ba6813baf61a195c9db5d72ec204e9dfcb3b8e6021a8
           imagePullPolicy: Always
           env:
             - name: MODAL_APP_NAME
