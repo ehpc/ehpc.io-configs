@@ -4,8 +4,8 @@ metadata:
   name: audio
   namespace: default
   annotations:
-    audio.ehpc.io/release-sha: "7aba56e9f39975d6f69b4e6a40475bb544c82c6d"
-    audio.ehpc.io/release-digest: sha256:26cf691678e0d98541ed5e41e7ca593e2bbc311b3b29932f2ab7a787d0301077
+    audio.ehpc.io/release-sha: "9fb43fe4b54da3c71c22792d19503f38c22ab077"
+    audio.ehpc.io/release-digest: sha256:bd662ec28a063d86ed716f9f47e86cb75aaf6a676df2db17920a3c0cc8fad644
 spec:
   replicas: 1
   selector:
@@ -39,11 +39,11 @@ spec:
             type: Directory
       containers:
         - name: audio
-          image: ghcr.io/ehpc/ehpc.io-audio@sha256:26cf691678e0d98541ed5e41e7ca593e2bbc311b3b29932f2ab7a787d0301077
+          image: ghcr.io/ehpc/ehpc.io-audio@sha256:bd662ec28a063d86ed716f9f47e86cb75aaf6a676df2db17920a3c0cc8fad644
           imagePullPolicy: Always
           env:
             - name: MODAL_APP_NAME
-              value: audio-inference-v5
+              value: audio-inference-v6
             - name: AUTH_ORIGIN
               value: https://audio.ehpc.io
             - name: AUTH_ADMIN_EMAIL
