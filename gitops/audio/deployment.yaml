@@ -37,6 +37,14 @@ spec:
           hostPath:
             path: /run/audio-mail
             type: Directory
+        - name: youtube-session
+          secret:
+            secretName: audio-youtube-session
+            optional: true
+            defaultMode: 0440
+            items:
+              - key: cookies.txt
+                path: cookies.txt
       containers:
         - name: audio
           image: ghcr.io/ehpc/ehpc.io-audio@sha256:5bdc1361de18ed90074722e75c669dc615649087261d2ce4f03e8551608e15af
@@ -79,6 +87,12 @@ spec:
                 secretKeyRef:
                   name: audio-openrouter
                   key: OPENROUTER_API_KEY
+            - name: YOUTUBE_COOKIES_FILE
+              valueFrom:
+                secretKeyRef:
+                  name: audio-youtube-session
+                  key: cookie-file
+                  optional: true
           ports:
             - containerPort: 8000
           volumeMounts:
@@ -86,6 +100,9 @@ spec:
               mountPath: /data
             - name: audio-mail
               mountPath: /run/audio-mail
+              readOnly: true
+            - name: youtube-session
+              mountPath: /run/audio-youtube
               readOnly: true
           resources:
             requests:
