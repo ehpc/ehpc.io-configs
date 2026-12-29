@@ -141,6 +141,21 @@ in
     '';
   };
 
+  sops.templates."audio-youtube-session" = {
+    content = ''
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: audio-youtube-session
+        namespace: default
+      type: Opaque
+      data:
+        cookies.txt: "${config.sops.placeholder."audio-youtube-cookies-base64"}"
+      stringData:
+        cookie-file: /run/audio-youtube/cookies.txt
+    '';
+  };
+
   users.groups.kube = { };
 
   services.rke2 = {
@@ -183,7 +198,7 @@ in
     script = ''
       set -euo pipefail
 
-      if [[ ! -r "${config.sops.templates."audio-modal-token".path}" || ! -r "${config.sops.templates."audio-openrouter".path}" || ! -r "${config.sops.templates."audio-auth".path}" || ! -r "${config.sops.secrets."audio-auth-otp-secret".path}" || ! -r "${config.sops.secrets."audio-auth-invite-secret".path}" ]]; then
+      if [[ ! -r "${config.sops.templates."audio-modal-token".path}" || ! -r "${config.sops.templates."audio-openrouter".path}" || ! -r "${config.sops.templates."audio-auth".path}" || ! -r "${config.sops.templates."audio-youtube-session".path}" || ! -r "${config.sops.secrets."audio-auth-otp-secret".path}" || ! -r "${config.sops.secrets."audio-auth-invite-secret".path}" ]]; then
         echo "[apply-k8s-manifests] Audio Secret templates are not ready; refusing to apply manifests." >&2
         exit 1
       fi
@@ -295,6 +310,9 @@ in
 
       echo "[apply-k8s-manifests] Applying dynamic manifest audio-auth"
       kubectl apply -f "${config.sops.templates."audio-auth".path}"
+
+      echo "[apply-k8s-manifests] Applying dynamic manifest audio-youtube-session"
+      kubectl apply -f "${config.sops.templates."audio-youtube-session".path}"
 
       echo "[apply-k8s-manifests] Applying 120-audio common resources"
       kubectl apply -f 120-audio

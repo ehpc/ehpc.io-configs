@@ -26,4 +26,7 @@
   sops.secrets."openrouter-api-key" = { };
   sops.secrets."audio-auth-otp-secret" = { };
   sops.secrets."audio-auth-invite-secret" = { };
+  sops.secrets."audio-youtube-cookies-base64" = {
+    sopsFile = ./audio-youtube-session.enc.yaml;
+  };
 }

@@ -110,6 +110,23 @@ unlocked key in the agent; subsequent connections using that agent do not prompt
 A new agent session requires unlocking again. Start coding agents from that same
 shell so they can use the cached key.
 
+## Audio YouTube session recovery
+
+`nixos/audio-youtube-session.enc.yaml` contains the SOPS/age-encrypted session
+export, not plaintext cookies. NixOS decrypts it using `/etc/age/keys.txt` and
+renders the `audio-youtube-session` Secret. The bootstrap apply service restores
+that Secret before applying the audio workload resources.
+
+For a cluster or host rebuild, restore the existing age private key through the
+normal secure host bootstrap, then build and activate this configuration and
+run `apply-k8s-manifests.service`. Keep an independent secure backup of the age
+key: the encrypted Git file alone cannot recover the session.
+
+Cookies can expire or be revoked; recovery does not renew the YouTube login.
+After replacing the encrypted export and applying the Secret, safely restart
+the audio pod so its environment picks up the session path. Never commit the
+plaintext export or private age key.
+
 ## Audio GitOps and first ownership transfer
 
 Nix installs digest-pinned Flux 2.9.6 source and kustomize controllers and owns
