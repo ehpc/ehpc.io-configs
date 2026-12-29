@@ -350,6 +350,14 @@ Home Manager installs `herdr-core` (`hc`), `omp`, and `codex` for `ehpc`.
 configuration. The separate `nixpkgs-tools` input leaves the server's existing
 package set unchanged.
 
+`nixos/users.nix` sets `users.users.ehpc.linger = true`. NixOS enables
+lingering automatically when the configuration is applied and at boot, keeping
+the user service manager running after the last logout so Herdr's user services
+can survive SSH disconnects. This does not preserve processes across a reboot.
+Before applying the configuration, enable it immediately with
+`sudo loginctl enable-linger -- ehpc`. Verify with
+`loginctl show-user ehpc --property=Linger` (expected: `Linger=yes`).
+
 `pkgs/herdr-core.nix` pins the upstream static Linux release at 0.1.22 with a
 fixed SHA-256 hash, replacing the legacy `herdr` CLI. Use `hc --help` for commands
 and `hc --skill` for agent instructions. Update the pinned package and rebuild

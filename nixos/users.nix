@@ -2,6 +2,7 @@
 {
   users.users.ehpc = {
     isNormalUser = true;
+    linger = true;
     home = "/home/ehpc";
     extraGroups = [
       "wheel"
