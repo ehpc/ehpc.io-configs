@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./audio-backup-retention.nix
     ./programs/claude
     ./programs/omp.nix
     (import ./programs/codex { inherit pkgs pkgsTools; })

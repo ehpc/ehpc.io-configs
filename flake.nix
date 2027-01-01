@@ -52,6 +52,20 @@
 
       checks.${system}.mail = import ./tests/mail.nix { pkgs = nixpkgs.legacyPackages.${system}; };
 
+      packages.${system} =
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          userConfig = self.nixosConfigurations.ehpc-io-vps.config.home-manager.users.ehpc;
+        in
+        {
+          audio-backup-retention = import ./home-manager/audio-backup-retention-package.nix { inherit pkgs; };
+          audio-backup-retention-units = pkgs.runCommand "audio-backup-retention-units" { } ''
+            mkdir -p "$out"
+            ln -s ${userConfig.xdg.configFile."systemd/user/audio-backup-retention.service".source} "$out/audio-backup-retention.service"
+            ln -s ${userConfig.xdg.configFile."systemd/user/audio-backup-retention.timer".source} "$out/audio-backup-retention.timer"
+          '';
+        };
+
       nixosConfigurations.ehpc-io-vps = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {

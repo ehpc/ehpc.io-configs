@@ -40,15 +40,15 @@ that its backup fits; it does not guarantee that Kubernetes can schedule the
 replacement. On 2026-11-27, a local backup archive and image pull preceded
 ephemeral-storage pressure and an evicted audio pod.
 
-Prefer a private, verified off-node backup before pulling the replacement image.
-If relocating an existing backup, compare source and destination hashes for the
-receipt, both available database snapshots, inventories, deployment pin and all
-archive bytes; fsync the copied files and directory, atomically publish the copy,
-and fsync its parent. Record a durable private relocation receipt identifying
-both hosts, paths and hashes before any approved removal of the exact owned local
-archive. Retain the original receipt, snapshots and inventories, never remove
-PVC data, and allow kubelet pressure and scheduling to recover normally rather
-than bypassing its taints.
+The `audio-backup-retention` user timer runs hourly on the server and keeps the
+two newest complete resident recovery backups in
+`/home/ehpc/.local/state/audio-reviewed-release-backups`. It verifies the two
+retained backups before removing older complete backups. Incomplete backups,
+in-progress or unrecognized artifacts, and nonresident or relocation records
+are preserved. It does not access external archive paths or the network, and
+does not touch application data under `/data`. Run `audio-backup-retention
+--directory "$HOME/.local/state/audio-reviewed-release-backups"` without
+`--apply` to report the plan without deleting anything.
 
 Save the original live Deployment specification and immutable image pin as
 well as the database backup. A pre-auth Nix generation's apply unit does not

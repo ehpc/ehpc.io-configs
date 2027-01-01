@@ -23,6 +23,10 @@ jobs:
         run: |
           python3 tests/audio-render-test.py
           python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build recovery retention units
+        run: |
+          units="$(nix build .#audio-backup-retention-units --no-link --print-out-paths)"
+          systemd-analyze --user verify "$units/audio-backup-retention.service" "$units/audio-backup-retention.timer"
       - name: Check numeric Flux substitution
         run: |
           curl --fail --silent --show-error --location -o "$RUNNER_TEMP/flux.tar.gz" https://github.com/fluxcd/flux2/releases/download/v2.9.6/flux_2.9.6_linux_amd64.tar.gz
