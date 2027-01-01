@@ -26,6 +26,8 @@ jobs:
       - name: Build recovery retention units
         run: |
           units="$(nix build .#audio-backup-retention-units --no-link --print-out-paths)"
+          export XDG_RUNTIME_DIR="$(mktemp -d "$RUNNER_TEMP/audio-systemd-runtime.XXXXXX")"
+          trap 'rm -rf -- "$XDG_RUNTIME_DIR"' EXIT
           systemd-analyze --user verify "$units/audio-backup-retention.service" "$units/audio-backup-retention.timer"
       - name: Check numeric Flux substitution
         run: |
